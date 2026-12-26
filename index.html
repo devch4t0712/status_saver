@@ -1,0 +1,648 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Política de Privacidad — Status Saver (PurpleMist)</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --primary: #1877f2;
+      --accent-green: #16a34a;
+      --accent-pink: #e1306c;
+      --badge-bg: #eff6ff;
+      --shadow: 0 10px 30px rgba(15, 23, 42, 0.06);
+    }
+
+    [data-theme="dark"] {
+      --bg: #0b1120;
+      --surface: #111827;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --border: #1e293b;
+      --primary: #60a5fa;
+      --accent-green: #4ade80;
+      --accent-pink: #f472b6;
+      --badge-bg: #1e293b;
+      --shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      transition: background 0.25s ease, color 0.25s ease;
+    }
+
+    header {
+      background: linear-gradient(135deg, #16c768 0%, #1877f2 52%, #e1306c 100%);
+      color: #ffffff;
+      padding: 48px 20px 64px;
+      position: relative;
+    }
+
+    .header-inner {
+      max-width: 860px;
+      margin: 0 auto;
+    }
+
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 28px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 700;
+      font-size: 1.05rem;
+      letter-spacing: 0.2px;
+    }
+
+    .brand-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.2);
+      border: 1.5px solid rgba(255, 255, 255, 0.55);
+      display: grid;
+      place-items: center;
+      font-size: 18px;
+    }
+
+    .controls {
+      display: flex;
+      gap: 8px;
+    }
+
+    .btn {
+      background: rgba(255, 255, 255, 0.18);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      backdrop-filter: blur(6px);
+      transition: background 0.2s ease, transform 0.15s ease;
+    }
+
+    .btn:hover {
+      background: rgba(255, 255, 255, 0.3);
+      transform: translateY(-1px);
+    }
+
+    h1 {
+      font-size: clamp(1.75rem, 4vw, 2.5rem);
+      font-weight: 800;
+      margin-bottom: 10px;
+      line-height: 1.2;
+    }
+
+    .subtitle {
+      font-size: 1rem;
+      opacity: 0.92;
+      max-width: 680px;
+    }
+
+    .meta-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 20px;
+    }
+
+    .pill {
+      background: rgba(0, 0, 0, 0.2);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 500;
+    }
+
+    main {
+      max-width: 860px;
+      margin: -34px auto 60px;
+      padding: 0 20px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      box-shadow: var(--shadow);
+      padding: clamp(22px, 4vw, 42px);
+    }
+
+    .summary-box {
+      background: var(--badge-bg);
+      border-left: 4px solid var(--primary);
+      border-radius: 10px;
+      padding: 16px 18px;
+      margin-bottom: 28px;
+      font-size: 0.95rem;
+    }
+
+    .toc {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 30px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .toc a {
+      text-decoration: none;
+      color: var(--primary);
+      background: var(--badge-bg);
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      transition: opacity 0.2s;
+    }
+
+    .toc a:hover {
+      opacity: 0.8;
+    }
+
+    section {
+      margin-bottom: 30px;
+      scroll-margin-top: 24px;
+    }
+
+    section:last-of-type {
+      margin-bottom: 0;
+    }
+
+    h2 {
+      font-size: 1.25rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .num {
+      display: inline-grid;
+      place-items: center;
+      width: 26px;
+      height: 26px;
+      border-radius: 8px;
+      background: var(--badge-bg);
+      color: var(--primary);
+      font-size: 0.85rem;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    p {
+      color: var(--muted);
+      margin-bottom: 12px;
+      font-size: 0.96rem;
+    }
+
+    ul {
+      padding-left: 20px;
+      margin-bottom: 12px;
+      color: var(--muted);
+    }
+
+    li {
+      margin-bottom: 8px;
+      font-size: 0.95rem;
+    }
+
+    strong {
+      color: var(--text);
+    }
+
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      background: var(--badge-bg);
+      color: var(--primary);
+      padding: 2px 6px;
+      border-radius: 5px;
+      font-size: 0.86em;
+    }
+
+    .perm-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 12px;
+      margin: 14px 0;
+    }
+
+    .perm-item {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      background: var(--bg);
+    }
+
+    .perm-item h3 {
+      font-size: 0.95rem;
+      margin-bottom: 6px;
+      color: var(--text);
+    }
+
+    .perm-item p {
+      font-size: 0.86rem;
+      margin-bottom: 0;
+    }
+
+    .contact-box {
+      margin-top: 14px;
+      padding: 18px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .contact-email {
+      color: var(--primary);
+      font-weight: 700;
+      text-decoration: none;
+      font-size: 1rem;
+    }
+
+    .contact-email:hover {
+      text-decoration: underline;
+    }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.85rem;
+      padding: 16px 20px 40px;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    @media print {
+      header {
+        background: #1877f2 !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      .controls, .toc {
+        display: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <div class="top-bar">
+        <div class="brand">
+          <div class="brand-icon" aria-hidden="true">↓</div>
+          <span>Status Saver • PurpleMist</span>
+        </div>
+        <div class="controls">
+          <button id="langBtn" class="btn" type="button">EN / ES</button>
+          <button id="themeBtn" class="btn" type="button">🌙 Oscuro</button>
+        </div>
+      </div>
+
+      <!-- ESPAÑOL HEADER -->
+      <div data-lang="es">
+        <h1>Política de Privacidad</h1>
+        <p class="subtitle">
+          Cómo protege tu privacidad la aplicación <strong>Status Saver</strong> (<code>com.purplemist.multisaver</code>), desarrollada por <strong>PurpleMist</strong>.
+        </p>
+        <div class="meta-pills">
+          <span class="pill">Paquete: com.purplemist.multisaver</span>
+          <span class="pill">Última actualización: <span class="js-date-es"></span></span>
+          <span class="pill">100% procesamiento local</span>
+        </div>
+      </div>
+
+      <!-- ENGLISH HEADER -->
+      <div data-lang="en" class="hidden">
+        <h1>Privacy Policy</h1>
+        <p class="subtitle">
+          How <strong>Status Saver</strong> (<code>com.purplemist.multisaver</code>), developed by <strong>PurpleMist</strong>, protects your privacy.
+        </p>
+        <div class="meta-pills">
+          <span class="pill">Package: com.purplemist.multisaver</span>
+          <span class="pill">Last updated: <span class="js-date-en"></span></span>
+          <span class="pill">100% On-Device Processing</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ===================== SPANISH CONTENT ===================== -->
+    <article class="card" data-lang="es">
+      <div class="summary-box">
+        <strong>Resumen rápido:</strong> Status Saver <strong>no recopila, almacena, vende ni comparte</strong> datos personales con servidores externos. Todas las acciones de visualización y guardado de fotos y videos se realizan exclusivamente de forma local en tu dispositivo.
+      </div>
+
+      <nav class="toc" aria-label="Índice">
+        <a href="#es-datos">1. Datos recopilados</a>
+        <a href="#es-permisos">2. Permisos</a>
+        <a href="#es-terceros">3. Servicios de terceros</a>
+        <a href="#es-seguridad">4. Almacenamiento</a>
+        <a href="#es-menores">5. Menores</a>
+        <a href="#es-responsabilidad">6. Uso responsable</a>
+        <a href="#es-contacto">7. Contacto</a>
+      </nav>
+
+      <section id="es-datos">
+        <h2><span class="num">1</span> Información que recopilamos</h2>
+        <p>
+          <strong>PurpleMist</strong> respeta tu privacidad. La aplicación <strong>Status Saver</strong> está diseñada para funcionar completamente en tu dispositivo:
+        </p>
+        <ul>
+          <li><strong>No recopilamos datos personales</strong> como nombre, correo electrónico, número telefónico, contactos, ubicación ni identificadores personales.</li>
+          <li><strong>No tenemos servidores propios</strong> donde se suban tus archivos, historias, publicaciones o credenciales.</li>
+          <li><strong>No vendemos ni compartimos</strong> información con terceros ni redes publicitarias.</li>
+        </ul>
+      </section>
+
+      <section id="es-permisos">
+        <h2><span class="num">2</span> Permisos del dispositivo y su uso</h2>
+        <p>
+          La aplicación solicita únicamente los permisos estrictamente necesarios para cumplir su funcionalidad principal:
+        </p>
+        <div class="perm-grid">
+          <div class="perm-item">
+            <h3>Almacenamiento y galería</h3>
+            <p>
+              <code>READ_MEDIA_IMAGES</code>, <code>READ_MEDIA_VIDEO</code>, <code>READ_EXTERNAL_STORAGE</code>, <code>WRITE_EXTERNAL_STORAGE</code> y <code>MANAGE_EXTERNAL_STORAGE</code>: se utilizan solo localmente para mostrar los estados vistos en tu dispositivo y guardar las fotos o videos que elijas en la carpeta <code>StatusSaver</code> de tu galería.
+            </p>
+          </div>
+          <div class="perm-item">
+            <h3>Acceso a Internet</h3>
+            <p>
+              <code>INTERNET</code>: se usa exclusivamente para cargar el navegador integrado (WebView) y descargar los archivos multimedia que el usuario selecciona manualmente.
+            </p>
+          </div>
+        </div>
+        <p>
+          La aplicación <strong>no</strong> solicita ni accede a tus contactos, cámara, micrófono, SMS ni ubicación GPS.
+        </p>
+      </section>
+
+      <section id="es-terceros">
+        <h2><span class="num">3</span> Navegador integrado y plataformas de terceros</h2>
+        <p>
+          Status Saver incluye un navegador web integrado (Android WebView) que permite al usuario abrir plataformas de terceros (como Facebook o Instagram) para visualizar y guardar contenido directamente en su dispositivo.
+        </p>
+        <ul>
+          <li>Si inicias sesión en un sitio web dentro del WebView, tus cookies y sesión se guardan únicamente en el almacenamiento local del componente WebView de Android en tu teléfono.</li>
+          <li><strong>PurpleMist nunca ve, lee, recopila ni transmite</strong> tus contraseñas, tokens o datos de inicio de sesión.</li>
+          <li>El uso de dichas plataformas se rige por las políticas de privacidad y términos de servicio de cada proveedor externo.</li>
+        </ul>
+      </section>
+
+      <section id="es-seguridad">
+        <h2><span class="num">4</span> Almacenamiento, retención y eliminación de archivos</h2>
+        <p>
+          Todos los archivos que descargas o guardas con Status Saver permanecen únicamente en el almacenamiento local de tu dispositivo (álbum <code>StatusSaver</code> en tu galería).
+        </p>
+        <p>
+          Tienes control total sobre tus archivos: puedes eliminarlos en cualquier momento desde la sección <strong>Guardados</strong> de la app o directamente desde la galería de tu teléfono. Al desinstalar la aplicación, se eliminan automáticamente todos los datos temporales y de sesión locales.
+        </p>
+      </section>
+
+      <section id="es-menores">
+        <h2><span class="num">5</span> Privacidad de los menores</h2>
+        <p>
+          Esta aplicación no está dirigida a menores de 13 años y no recopilamos deliberadamente ninguna información personal de niños ni menores de edad.
+        </p>
+      </section>
+
+      <section id="es-responsabilidad">
+        <h2><span class="num">6</span> Derechos de autor y descargo de responsabilidad</h2>
+        <p>
+          Status Saver es una herramienta independiente desarrollada por <strong>PurpleMist</strong> y <strong>no está afiliada, patrocinada ni respaldada</strong> por WhatsApp, Facebook, Instagram ni Meta Platforms, Inc.
+        </p>
+        <p>
+          El usuario es el único responsable de obtener el permiso del propietario antes de guardar, compartir o volver a publicar contenido protegido por derechos de autor o privacidad.
+        </p>
+      </section>
+
+      <section id="es-contacto">
+        <h2><span class="num">7</span> Cambios y contacto</h2>
+        <p>
+          Podemos actualizar esta Política de Privacidad ocasionalmente para reflejar mejoras en la aplicación o requisitos legales. Cualquier cambio se publicará en esta misma página con la nueva fecha de actualización.
+        </p>
+        <div class="contact-box">
+          <div>
+            <strong>Desarrollador:</strong> PurpleMist<br />
+            <span style="color: var(--muted); font-size: 0.88rem;">Si tienes preguntas sobre esta Política de Privacidad, escríbenos a:</span>
+          </div>
+          <a class="contact-email js-email-link" href="#"></a>
+        </div>
+      </section>
+    </article>
+
+    <!-- ===================== ENGLISH CONTENT ===================== -->
+    <article class="card hidden" data-lang="en">
+      <div class="summary-box">
+        <strong>Quick summary:</strong> Status Saver <strong>does not collect, store, sell, or share</strong> any personal data with external servers. All viewing and saving of photos and videos happens locally on your device.
+      </div>
+
+      <nav class="toc" aria-label="Table of contents">
+        <a href="#en-data">1. Data Collected</a>
+        <a href="#en-permissions">2. Permissions</a>
+        <a href="#en-thirdparty">3. Third-Party Services</a>
+        <a href="#en-storage">4. Storage & Deletion</a>
+        <a href="#en-children">5. Children's Privacy</a>
+        <a href="#en-disclaimer">6. Disclaimer</a>
+        <a href="#en-contact">7. Contact</a>
+      </nav>
+
+      <section id="en-data">
+        <h2><span class="num">1</span> Information We Collect</h2>
+        <p>
+          <strong>PurpleMist</strong> respects your privacy. <strong>Status Saver</strong> is built to operate entirely on your device:
+        </p>
+        <ul>
+          <li><strong>We do not collect personal information</strong> such as your name, email address, phone number, contacts, location, or device identifiers.</li>
+          <li><strong>We do not operate external servers</strong> that receive or store your media files, stories, posts, or credentials.</li>
+          <li><strong>We do not sell or share</strong> user data with third parties or advertising networks.</li>
+        </ul>
+      </section>
+
+      <section id="en-permissions">
+        <h2><span class="num">2</span> Device Permissions & Usage</h2>
+        <p>
+          The app requests only the permissions strictly required to provide its core functionality:
+        </p>
+        <div class="perm-grid">
+          <div class="perm-item">
+            <h3>Storage & Media Gallery</h3>
+            <p>
+              <code>READ_MEDIA_IMAGES</code>, <code>READ_MEDIA_VIDEO</code>, <code>READ_EXTERNAL_STORAGE</code>, <code>WRITE_EXTERNAL_STORAGE</code>, and <code>MANAGE_EXTERNAL_STORAGE</code>: used solely on-device to display viewed status media and save user-selected photos or videos into the local <code>StatusSaver</code> gallery album.
+            </p>
+          </div>
+          <div class="perm-item">
+            <h3>Internet Access</h3>
+            <p>
+              <code>INTERNET</code>: used solely to load the built-in browser (WebView) and download media files explicitly chosen by the user.
+            </p>
+          </div>
+        </div>
+        <p>
+          The app does <strong>not</strong> request or access your contacts, camera, microphone, SMS, or GPS location.
+        </p>
+      </section>
+
+      <section id="en-thirdparty">
+        <h2><span class="num">3</span> Built-in Browser & Third-Party Platforms</h2>
+        <p>
+          Status Saver includes an in-app browser (Android WebView) so users can browse third-party platforms (such as Facebook or Instagram) and save content locally to their device.
+        </p>
+        <ul>
+          <li>If you sign in to a website inside the WebView, your cookies and session remain strictly within Android's local WebView storage on your device.</li>
+          <li><strong>PurpleMist never accesses, reads, collects, or transmits</strong> your passwords, tokens, or account credentials.</li>
+          <li>Your use of third-party websites is governed by each platform's own privacy policy and terms of service.</li>
+        </ul>
+      </section>
+
+      <section id="en-storage">
+        <h2><span class="num">4</span> Data Storage, Retention & Deletion</h2>
+        <p>
+          All saved media remains exclusively on your device's local storage (under the <code>StatusSaver</code> album).
+        </p>
+        <p>
+          You have full control over your files and can delete them at any time from the <strong>Saved</strong> section inside the app or from your phone's gallery. Uninstalling the app removes all local temporary and WebView session data.
+        </p>
+      </section>
+
+      <section id="en-children">
+        <h2><span class="num">5</span> Children's Privacy</h2>
+        <p>
+          This application is not directed to children under the age of 13, and we do not knowingly collect any personal information from children.
+        </p>
+      </section>
+
+      <section id="en-disclaimer">
+        <h2><span class="num">6</span> Copyright & Disclaimer</h2>
+        <p>
+          Status Saver is an independent utility developed by <strong>PurpleMist</strong> and is <strong>not affiliated with, sponsored by, or endorsed by</strong> WhatsApp, Facebook, Instagram, or Meta Platforms, Inc.
+        </p>
+        <p>
+          Users are solely responsible for respecting copyright laws and obtaining permission from content owners before saving or resharing media.
+        </p>
+      </section>
+
+      <section id="en-contact">
+        <h2><span class="num">7</span> Changes & Contact Us</h2>
+        <p>
+          We may update this Privacy Policy from time to time to reflect app updates or legal requirements. Any changes will be posted on this page with an updated effective date.
+        </p>
+        <div class="contact-box">
+          <div>
+            <strong>Developer:</strong> PurpleMist<br />
+            <span style="color: var(--muted); font-size: 0.88rem;">If you have any questions about this Privacy Policy, please contact us at:</span>
+          </div>
+          <a class="contact-email js-email-link" href="#"></a>
+        </div>
+      </section>
+    </article>
+  </main>
+
+  <footer>
+    © <span id="year"></span> PurpleMist — Status Saver (<code>com.purplemist.multisaver</code>)
+  </footer>
+
+  <script>
+    (function () {
+      // === CONFIGURACIÓN RÁPIDA (cambia aquí tu correo de contacto si deseas) ===
+      const CONFIG = {
+        contactEmail: "dev.ch4t@gmail.com",
+        lastUpdatedEs: "26 de diciembre de 2026",
+        lastUpdatedEn: "December 26, 2026"
+      };
+
+      // Populate dynamic config values
+      document.getElementById("year").textContent = new Date().getFullYear();
+      document.querySelectorAll(".js-date-es").forEach(el => el.textContent = CONFIG.lastUpdatedEs);
+      document.querySelectorAll(".js-date-en").forEach(el => el.textContent = CONFIG.lastUpdatedEn);
+      document.querySelectorAll(".js-email-link").forEach(el => {
+        el.textContent = CONFIG.contactEmail;
+        el.href = "mailto:" + CONFIG.contactEmail;
+      });
+
+      // Language toggle (ES / EN)
+      let currentLang = (navigator.language || "es").toLowerCase().startsWith("en") ? "en" : "es";
+      const langBtn = document.getElementById("langBtn");
+
+      function applyLang(lang) {
+        currentLang = lang;
+        document.documentElement.lang = lang;
+        document.querySelectorAll("[data-lang]").forEach(el => {
+          el.classList.toggle("hidden", el.getAttribute("data-lang") !== lang);
+        });
+        langBtn.textContent = lang === "es" ? "English" : "Español";
+        updateThemeBtnText();
+      }
+
+      // Theme toggle (Light / Dark)
+      const themeBtn = document.getElementById("themeBtn");
+      const savedTheme = localStorage.getItem("pm_privacy_theme");
+      const prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+      let isDark = savedTheme ? savedTheme === "dark" : prefersDark;
+
+      function updateThemeBtnText() {
+        if (currentLang === "es") {
+          themeBtn.textContent = isDark ? "☀️ Claro" : "🌙 Oscuro";
+        } else {
+          themeBtn.textContent = isDark ? "☀️ Light" : "🌙 Dark";
+        }
+      }
+
+      function applyTheme(dark) {
+        isDark = dark;
+        document.documentElement.setAttribute("data-theme", dark ? "dark" : "light");
+        localStorage.setItem("pm_privacy_theme", dark ? "dark" : "light");
+        updateThemeBtnText();
+      }
+
+      langBtn.addEventListener("click", () => applyLang(currentLang === "es" ? "en" : "es"));
+      themeBtn.addEventListener("click", () => applyTheme(!isDark));
+
+      applyTheme(isDark);
+      applyLang("es");
+    })();
+  </script>
+</body>
+</html>
